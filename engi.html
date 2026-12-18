@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineering Mock Quiz — PLTW POE</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#182338;--muted:#5c6880;--accent:#3157d5;--accent2:#e8edff;--good:#147d4a;--bad:#b42318;--line:#dce2ee;--gold:#f4b942}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(130deg,#14234a,#3157d5);color:white;padding:32px 18px 26px}
+.hero{max-width:960px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.76rem;font-weight:800;opacity:.8}.hero h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.1;margin:8px 0}.hero p{max-width:720px;color:#e7ecff;margin-bottom:0}
+main{max-width:960px;margin:22px auto;padding:0 14px 60px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}.pill{border:1px solid var(--line);background:white;border-radius:99px;padding:7px 12px;color:var(--muted);font-size:.9rem}
+.progress-wrap{height:8px;background:#e0e5f1;border-radius:20px;overflow:hidden;flex:1;min-width:100px}.progress{height:100%;width:0;background:var(--accent);transition:width .2s}
+.section-title{margin:28px 0 12px;font-size:1.35rem}.section-title span{color:var(--muted);font-size:.9rem;font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 4px 16px #1c2d5010}
+.qhead{display:flex;gap:12px;align-items:flex-start}.num{background:var(--accent2);color:var(--accent);font-weight:800;border-radius:10px;min-width:38px;height:38px;display:grid;place-items:center}.qtitle{font-weight:750;font-size:1.04rem;flex:1}.type{font-size:.75rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.options{display:grid;gap:9px;margin-top:16px}.option{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:#fff}.option:hover{border-color:#8fa3ed;background:#f9faff}.option input{margin-top:5px;accent-color:var(--accent);transform:scale(1.1)}.option:has(input:checked){border-color:var(--accent);background:#f2f5ff}
+input[type=text],input[type=number]{font:inherit;border:1px solid #bfc9db;border-radius:9px;padding:10px 12px;width:min(100%,360px);background:white;color:var(--ink)}
+.diagram{margin:14px 0;background:#f8faff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}.diagram svg{max-width:100%;height:auto}.diagram img{max-width:100%;max-height:220px;object-fit:contain;border-radius:8px}.caption{font-size:.83rem;color:var(--muted);margin-top:5px}
+.hint{color:var(--muted);font-size:.9rem;margin:8px 0}.feedback{display:none;margin-top:12px;padding:12px;border-radius:10px;font-size:.94rem}.feedback.show{display:block}.feedback.correct{background:#e9f8ef;color:#145b38}.feedback.incorrect{background:#fff0ee;color:#8e2119}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.btn{border:0;border-radius:11px;padding:12px 17px;font:inherit;font-weight:750;cursor:pointer}.primary{background:var(--accent);color:white}.secondary{background:white;color:var(--ink);border:1px solid var(--line)}.result{display:none;background:white;border:2px solid var(--accent);border-radius:16px;padding:22px;margin:20px 0}.result.show{display:block}.score{font-size:2.4rem;font-weight:850;color:var(--accent)}.review-item{padding:10px 0;border-top:1px solid var(--line)}.tag{font-size:.8rem;border-radius:6px;padding:3px 7px;font-weight:800}.tag.good{background:#e5f7ec;color:#14653b}.tag.bad{background:#fff0ee;color:#a12a20}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:24px}
+@media(max-width:600px){.card{padding:15px}.qhead{gap:9px}.num{min-width:32px;height:32px}}
+</style>
+</head>
+<body>
+<header><div class="hero"><div class="eyebrow">PLTW Principles of Engineering • Practice mode</div><h1>Engineering Mock Quiz</h1><p>Shoe manufacturing, VEX parts, simple machines, and energy/work/power/efficiency. Select answers, solve the calculations, then submit for a score and explanations.</p></div></header>
+<main>
+<div class="toolbar"><span class="pill" id="count">25 questions</span><span class="pill">Select-all questions are labeled</span><div class="progress-wrap"><div class="progress" id="progress"></div></div><span class="pill" id="answered">0 answered</span></div>
+<p class="hint">This practice quiz is based only on the notes you pasted. For numeric answers, enter a number; units are shown in the question. Use g = 9.81 m/s² when needed.</p>
+<div id="quiz"></div>
+<div class="actions"><button class="btn primary" id="submit">Submit quiz & grade</button><button class="btn secondary" id="reset">Try again / reset</button></div>
+<div class="result" id="result" aria-live="polite"></div>
+<footer>Practice site • Your answers are graded in this browser; nothing is submitted online.</footer>
+</main>
+<script>
+const questions = [
+  
+// ==========================================
+// NEW QUESTIONS — ENGINEERING STUDY GUIDE
+// ==========================================
+
+{section:"Engineering Design & Technical Drawings",type:"single",q:"What is the difference between criteria and constraints?",opts:["Criteria are limits; constraints are goals","Criteria are what a design must achieve; constraints are limits placed on the design","They mean exactly the same thing","Criteria describe materials; constraints describe dimensions"],ans:[1],why:"Criteria are requirements for success. Constraints are limitations such as budget, time, size, and available materials."},
+
+{section:"Engineering Design & Technical Drawings",type:"single",q:"Which of the following is an example of a design constraint?",opts:["The robot must lift 10 pounds","The robot must travel 2 meters","The project must cost less than $50","The robot must successfully complete its task"],ans:[2],why:"A budget is a constraint because it limits what the designer can spend."},
+
+{section:"Engineering Design & Technical Drawings",type:"single",q:"What does a multiview (orthographic) drawing show?",opts:["A 3D animation of an object","Flat 2D views of an object from different sides","Only the bottom of an object","A photograph of a finished product"],ans:[1],why:"Multiview drawings show separate 2D views, commonly Front, Top, and Right Side."},
+
+{section:"Simple Machines & Mechanical Advantage",type:"single",q:"What is the easiest way to remember the three classes of levers?",opts:["Look at the length of the lever","Look at what is in the middle: Fulcrum, Load, or Effort","Look at the direction of gravity","Look at the weight of the machine"],ans:[1],why:"FLE stands for Fulcrum, Load, Effort. First class has the fulcrum in the middle, second has the load, and third has the effort."},
+
+{section:"Simple Machines & Mechanical Advantage",type:"single",q:"Which lever class ALWAYS multiplies force (has mechanical advantage greater than 1)?",opts:["First class","Second class","Third class","All three classes"],ans:[1],why:"A second-class lever has the load between the fulcrum and effort. It always has a mechanical advantage greater than 1."},
+
+{section:"Simple Machines & Mechanical Advantage",type:"single",q:"Which lever class multiplies speed and distance rather than force?",opts:["First class","Second class","Third class","None"],ans:[2],why:"Third-class levers place effort between the fulcrum and load. They multiply speed and distance but have MA less than 1."},
+
+{section:"Simple Machines & Mechanical Advantage",type:"single",q:"What is the formula for Ideal Mechanical Advantage (IMA)?",opts:["Resistance Force ÷ Effort Force","Effort Distance ÷ Resistance Distance","Resistance Distance ÷ Effort Distance","Output Work ÷ Input Work"],ans:[1],why:"IMA = Effort Distance ÷ Resistance Distance. It assumes an ideal machine with no friction."},
+
+{section:"Simple Machines & Mechanical Advantage",type:"single",q:"What is the formula for Actual Mechanical Advantage (AMA)?",opts:["Effort Distance ÷ Resistance Distance","Resistance Force ÷ Effort Force","Effort Force ÷ Resistance Force","Input Work ÷ Output Work"],ans:[1],why:"AMA = Resistance Force ÷ Effort Force. It measures a machine's actual performance, including friction."},
+
+{section:"Simple Machines & Mechanical Advantage",type:"single",q:"A pulley system has an IMA of 3. If you want to lift a load 2 meters, how much rope must you pull?",opts:["2 meters","3 meters","5 meters","6 meters"],ans:[3],why:"Rope pulled = Lift Height × IMA = 2 × 3 = 6 meters."},
+
+{section:"Simple Machines & Mechanical Advantage",type:"single",q:"A pulley system has an IMA of 3. What happens to the effort force needed to lift a load ideally?",opts:["You need 3 times the force","You need the same force","You need 1/3 of the force","You need 6 times the force"],ans:[2],why:"An IMA of 3 means the machine ideally multiplies force by 3, reducing the required effort force to one-third."},
+
+{section:"Simple Machines & Mechanical Advantage",type:"single",q:"Why can real machines NEVER reach 100% efficiency?",opts:["They always create extra energy","Friction converts some useful input energy into wasted heat","Gravity stops working","Machines cannot transfer energy"],ans:[1],why:"Friction causes energy losses, often as heat, so real machines cannot reach 100% efficiency."},
+
+{section:"Simple Machines & Mechanical Advantage",type:"single",q:"What is the formula for efficiency using AMA and IMA?",opts:["IMA ÷ AMA × 100","AMA ÷ IMA × 100","AMA × IMA","AMA + IMA"],ans:[1],why:"Efficiency = (AMA ÷ IMA) × 100%."},
+
+{section:"Gears, Torque & Motors",type:"single",q:"What is the formula for gear ratio?",opts:["Driver Teeth ÷ Driven Teeth","Driven Teeth ÷ Driver Teeth","Driver Teeth × Driven Teeth","Total Teeth ÷ 2"],ans:[1],why:"Remember 'Driven over Driver.' Gear Ratio = Driven (output) teeth ÷ Driver (input) teeth."},
+
+{section:"Gears, Torque & Motors",type:"single",q:"A small driver gear turns a larger driven gear. What happens?",opts:["Output spins faster with less torque","Output spins slower with more torque","Output spins at exactly the same speed","The gears stop moving"],ans:[1],why:"A small driver turning a large driven gear reduces output speed and increases output torque."},
+
+{section:"Gears, Torque & Motors",type:"single",q:"A large driver gear turns a smaller driven gear. What happens?",opts:["Output spins faster with less torque","Output spins slower with more torque","Output gains both speed and torque","Output stops completely"],ans:[0],why:"A large driver turning a smaller driven gear increases output speed but decreases torque."},
+
+{section:"Gears, Torque & Motors",type:"single",q:"What does an idler gear do?",opts:["Increases the overall gear ratio","Reverses the direction of rotation without changing the gear ratio","Locks the entire gear train","Creates additional energy"],ans:[1],why:"An idler gear sits between gears and changes rotation direction without changing the overall gear ratio."},
+
+{section:"Gears, Torque & Motors",type:"single",q:"What is a compound gear train?",opts:["Two gears of different sizes locked onto the same axle","Two gears that never touch","A single gear connected to a motor","Three pulleys connected by rope"],ans:[0],why:"Compound gears share an axle and rotate at the same speed. They allow gear ratios to multiply across stages."},
+
+{section:"Gears, Torque & Motors",type:"single",q:"What is the formula for torque?",opts:["Force ÷ Distance","Force × Lever Arm Distance","Mass × Acceleration","Work ÷ Time"],ans:[1],why:"Torque = Force × Lever Arm Distance. A longer lever arm creates more torque for the same force."},
+
+{section:"Gears, Torque & Motors",type:"single",q:"How can you produce maximum torque with a lever arm?",opts:["Push close to the pivot","Push at a 90-degree angle using the longest lever arm possible","Push parallel to the lever","Use the shortest lever arm possible"],ans:[1],why:"Torque is maximized by applying force perpendicular (90 degrees) to the longest possible lever arm."},
+
+{section:"Gears, Torque & Motors",type:"single",q:"What is stall torque?",opts:["The torque when a motor spins at maximum RPM","The load limit that causes a motor to stop rotating at 0 RPM","The torque created by an idler gear","The torque needed to start a pulley"],ans:[1],why:"Stall torque is the load-related torque limit at which a motor stops rotating, reaching 0 RPM."},
+
+{section:"Motion Types & Mechanisms",type:"single",q:"An elevator moving straight upward demonstrates which type of motion?",opts:["Rotational","Oscillating","Linear","Reciprocating"],ans:[2],why:"Linear motion travels in a straight line in one direction."},
+
+{section:"Motion Types & Mechanisms",type:"single",q:"A sewing machine needle moving up and down demonstrates which type of motion?",opts:["Linear","Reciprocating","Rotational","Oscillating"],ans:[1],why:"Reciprocating motion is straight-line motion that repeatedly moves back and forth."},
+
+{section:"Motion Types & Mechanisms",type:"single",q:"A ceiling fan demonstrates which type of motion?",opts:["Linear","Reciprocating","Rotational","Oscillating"],ans:[2],why:"Rotational motion follows a circular path, such as a ceiling fan spinning 360 degrees."},
+
+{section:"Motion Types & Mechanisms",type:"single",q:"A windshield wiper demonstrates which type of motion?",opts:["Linear","Reciprocating","Rotational","Oscillating"],ans:[3],why:"Oscillating motion moves repeatedly back and forth along a curved arc."},
+
+{section:"Motion Types & Mechanisms",type:"single",q:"What does a rack and pinion mechanism convert?",opts:["Linear motion into electrical energy","Rotational motion into linear motion","Oscillating motion into heat","Electrical motion into rotational motion"],ans:[1],why:"A round pinion gear meshes with a flat toothed rack to convert rotational motion into linear motion."},
+
+{section:"Motion Types & Mechanisms",type:"single",q:"What is the purpose of bevel gears?",opts:["To turn rotational power around a 90-degree corner","To convert electricity into motion","To stop a motor from overheating","To create back-and-forth linear motion"],ans:[0],why:"Bevel gears are cone-shaped gears that transfer rotational motion around an angle, commonly 90 degrees."},
+
+{section:"Motion Types & Mechanisms",type:"single",q:"What is a special characteristic of a worm gear?",opts:["It always increases speed","It creates high torque and can prevent the output from driving backward","It converts rotational motion into electrical energy","It has no friction"],ans:[1],why:"Worm gears can provide large torque multiplication and resist being driven backward (self-locking) in suitable designs."},
+
+{section:"The PLTW Engineering Design Process",type:"single",q:"What is the FIRST step of the PLTW Engineering Design Process?",opts:["Generate Concepts","Develop a Solution","Define the Problem","Present the Solution"],ans:[2],why:"Define the Problem comes first. Identify the need, validate the problem, and establish criteria and constraints."},
+
+{section:"The PLTW Engineering Design Process",type:"single",q:"What is the key deliverable from Define the Problem?",opts:["Decision Matrix","Design Brief","Working Prototype","Engineering Portfolio"],ans:[1],why:"The Design Brief documents the problem, criteria, and constraints."},
+
+{section:"The PLTW Engineering Design Process",type:"single",q:"During which EDP step do engineers brainstorm ideas and compare them using a decision matrix?",opts:["Define the Problem","Generate Concepts","Construct and Test a Prototype","Present the Solution"],ans:[1],why:"Generate Concepts involves research, brainstorming, evaluating alternatives, and selecting an approach. The key deliverable is a Decision Matrix."},
+
+{section:"The PLTW Engineering Design Process",type:"single",q:"During which step do engineers create detailed CAD models and technical drawings?",opts:["Define the Problem","Generate Concepts","Develop a Solution","Evaluate the Solution"],ans:[2],why:"Develop a Solution creates detailed designs, dimensions, tolerances, materials, technical drawings, and 3D CAD models."},
+
+{section:"The PLTW Engineering Design Process",type:"single",q:"What is the main purpose of Construct and Test a Prototype?",opts:["Create a final presentation","Build a model and conduct controlled tests to collect performance data","Brainstorm without judging ideas","Write the original Design Brief"],ans:[1],why:"Engineers build a testable prototype and run controlled tests. Deliverables include a working prototype and Test Report."},
+
+{section:"The PLTW Engineering Design Process",type:"single",q:"During which EDP step do engineers compare test results against the original Design Brief?",opts:["Generate Concepts","Develop a Solution","Evaluate the Solution","Define the Problem"],ans:[2],why:"Evaluate the Solution analyzes test data, checks whether criteria were met, and identifies necessary improvements or redesigns."},
+
+{section:"The PLTW Engineering Design Process",type:"single",q:"What is the final step of the PLTW Engineering Design Process?",opts:["Define the Problem","Construct and Test a Prototype","Evaluate the Solution","Present the Solution"],ans:[3],why:"Present the Solution communicates the completed design process and results through a formal presentation and engineering portfolio."},
+
+{section:"The PLTW Engineering Design Process",type:"multi",q:"Which are the six steps of the PLTW Engineering Design Process? (Select all that apply.)",opts:["Define the Problem","Generate Concepts","Develop a Solution","Construct and Test a Prototype","Evaluate the Solution","Present the Solution","Manufacture the Product","Advertise the Product"],ans:[0,1,2,3,4,5],why:"The six steps are Define the Problem, Generate Concepts, Develop a Solution, Construct and Test a Prototype, Evaluate the Solution, and Present the Solution."},
+
+{section:"The PLTW Engineering Design Process",type:"single",q:"If a prototype fails to meet the criteria in the Design Brief, what should engineers do?",opts:["Ignore the test results","Immediately present it as successful","Analyze the flaws, improve the design, and repeat earlier steps when necessary","Delete the Engineering Notebook"],ans:[2],why:"The EDP is iterative. Engineers use test data to improve the design and revisit earlier steps when needed."},
+
+{section:"The PLTW Engineering Design Process",type:"single",q:"Which document records the chronological journey of the engineering project?",opts:["Decision Matrix only","Engineering Notebook or portfolio","Motor specification sheet","Bill of materials only"],ans:[1],why:"The Engineering Notebook or portfolio documents the process, decisions, testing, and development of the solution."}
+
+]
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function leverSVG(n){
+ const labels = n===1?["Effort","Fulcrum","Resistance"]:n===2?["Fulcrum","Resistance","Effort"]:["Fulcrum","Effort","Resistance"];
+ let xs=n===1?[85,220,355]:n===2?[85,190,355]:[85,190,355];
+ return `<div class="diagram"><svg viewBox="0 0 440 125" role="img" aria-label="Lever class diagram"><line x1="45" y1="62" x2="395" y2="62" stroke="#3157d5" stroke-width="8" stroke-linecap="round"/><polygon points="${xs[n===1?1:0]-18},94 ${xs[n===1?1:0]+18},94 ${xs[n===1?1:0]},62" fill="#f4b942" stroke="#8b681d" stroke-width="1.5"/>${(n===1?[85,355]:n===2?[190,355]:[190,355]).map((x,i)=>`<line x1="${x}" y1="20" x2="${x}" y2="48" stroke="${i===0?'#147d4a':'#b42318'}" stroke-width="4"/><polygon points="${x-7},42 ${x+7},42 ${x},52" fill="${i===0?'#147d4a':'#b42318'}"/>`).join("")}<text x="220" y="116" font-size="12" text-anchor="middle" fill="#5c6880">Simplified lever illustration</text></svg><div class="caption">Class ${n}: ${n===1?"fulcrum between effort and resistance":n===2?"resistance between fulcrum and effort":"effort between fulcrum and resistance"}</div></div>`;
+}
+function render(){
+ let html="", last="";
+ questions.forEach((q,i)=>{
+ if(q.section!==last){html+=`<h2 class="section-title">${esc(q.section)} <span>• section</span></h2>`;last=q.section}
+ let typeLabel=q.type==="multi"?"Select all that apply":q.type==="number"?"Calculation / numeric answer":"Multiple choice";
+ html+=`<section class="card" data-q="${i}"><div class="qhead"><div class="num">${i+1}</div><div class="qtitle">${esc(q.q)}<div class="type">${typeLabel}</div></div></div>`;
+ if(q.image) html+=`<div class="diagram"><img src="${esc(q.image)}" alt="Manufacturing example image" loading="lazy" onerror="this.style.display='none'"><div class="caption">${esc(q.caption||"Image reference")}</div></div>`;
+ if(q.diagram) html+=leverSVG(Number(q.diagram.slice(-1)));
+ if(q.type==="number"){html+=`<p><input type="number" step="any" id="a${i}" aria-label="Answer to question ${i+1}" placeholder="Enter value"> <strong>${esc(q.unit)}</strong></p><p class="hint">Round reasonably; a tolerance is allowed.</p>`}
+ else {html+=`<div class="options">${q.opts.map((o,j)=>`<label class="option"><input type="${q.type==="multi"?"checkbox":"radio"}" name="q${i}" value="${j}"><span>${esc(o)}</span></label>`).join("")}</div>`}
+ html+=`<div class="feedback" id="f${i}"></div></section>`;
+ });
+ document.getElementById("quiz").innerHTML=html;
+ document.getElementById("count").textContent=questions.length+" questions";
+ document.querySelectorAll("#quiz input").forEach(el=>el.addEventListener("change",updateProgress));
+ document.querySelectorAll("#quiz input[type=number]").forEach(el=>el.addEventListener("input",updateProgress));
+}
+function getAnswer(i){let q=questions[i];if(q.type==="number"){let v=document.getElementById("a"+i).value;return v===""?null:Number(v)}let els=[...document.querySelectorAll(`input[name="q${i}"]:checked`)];return els.length?els.map(e=>Number(e.value)):null}
+function isCorrect(q,a){if(a===null)return false;if(q.type==="number")return Math.abs(a-q.ans)<=q.tolerance;let expected=[...q.ans].sort((a,b)=>a-b), actual=[...a].sort((a,b)=>a-b);return expected.length===actual.length&&expected.every((v,i)=>v===actual[i])}
+function updateProgress(){let n=questions.filter((q,i)=>getAnswer(i)!==null).length;document.getElementById("answered").textContent=n+" answered";document.getElementById("progress").style.width=(n/questions.length*100)+"%"}
+function submit(){
+ let score=0,review=[];
+ questions.forEach((q,i)=>{let a=getAnswer(i),ok=isCorrect(q,a);if(ok)score++;let f=document.getElementById("f"+i);f.className="feedback show "+(ok?"correct":"incorrect");let answerText=q.type==="number"?`${q.ans} ${q.unit}`:q.ans.map(j=>q.opts[j]).join("; ");let given=a===null?"No answer":q.type==="number"?`${a} ${q.unit}`:a.map(j=>q.opts[j]).join("; ");f.innerHTML=`<strong>${ok?"Correct!":"Not quite."}</strong> ${esc(q.why)}<br><strong>Correct answer:</strong> ${esc(answerText)}${!ok?`<br><strong>Your answer:</strong> ${esc(given)}`:""}`;review.push({i,ok,given,answerText})});
+ let pct=Math.round(score/questions.length*100),miss=review.filter(x=>!x.ok);
+ document.getElementById("result").className="result show";
+ document.getElementById("result").innerHTML=`<div class="type">Your result</div><div class="score">${score}/${questions.length} • ${pct}%</div><p>${pct>=90?"Excellent work — review the few details you missed.":pct>=75?"Good foundation. Review the explanations below for anything you missed.":"Use the explanations to review, then reset and try again."}</p><h3>Review missed questions (${miss.length})</h3>${miss.length?miss.map(x=>`<div class="review-item"><span class="tag bad">Q${x.i+1}</span> ${esc(questions[x.i].q)}<br><span class="hint">Correct answer: ${esc(x.answerText)}</span></div>`).join(""):"You got every question correct!"}`;
+ document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function reset(){document.querySelectorAll("#quiz input").forEach(el=>{if(el.type==="checkbox"||el.type==="radio")el.checked=false;else el.value=""});document.querySelectorAll(".feedback").forEach(el=>{el.className="feedback";el.innerHTML=""});document.getElementById("result").className="result";document.getElementById("result").innerHTML="";updateProgress();window.scrollTo({top:0,behavior:"smooth"})}
+document.getElementById("submit").addEventListener("click",submit);document.getElementById("reset").addEventListener("click",reset);
+render();updateProgress();
+</script>
+</body>
+</html>
